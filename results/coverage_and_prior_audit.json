@@ -1,0 +1,1218 @@
+{
+  "seed": 42,
+  "n_questions": 400,
+  "coverage_counts": {
+    "strict_in": 127,
+    "strict_out": 273,
+    "strict_in_frac": 0.3175,
+    "exact_string_in": 118,
+    "exact_string_frac": 0.295,
+    "loose_in": 273,
+    "loose_out": 127,
+    "loose_in_frac": 0.6825,
+    "partial_token_only": 148,
+    "cross_strict_loose": {
+      "strict1_loose1": 125,
+      "strict1_loose0": 2,
+      "strict0_loose1": 148,
+      "strict0_loose0": 125
+    }
+  },
+  "strict_out_extraction_diagnosis": {
+    "n_strict_out": 273,
+    "categories": {
+      "regex_not_span": 195,
+      "top40_truncation": 69,
+      "max_df_freq_filter": 6,
+      "stop_entity_filter": 3,
+      "unclassified": 0
+    },
+    "examples": {
+      "regex_not_span": [
+        "World's Best Goalkeeper",
+        "Marvel",
+        "25 laps",
+        "29",
+        "international football competition"
+      ],
+      "top40_truncation": [
+        "William Jefferson Clinton",
+        "Newport",
+        "Murray Hill",
+        "SKUM",
+        "Macaronesia"
+      ],
+      "max_df_freq_filter": [
+        "World War II",
+        "Fairfax County",
+        "Tim Cluess",
+        "PET",
+        "Arsenal"
+      ],
+      "stop_entity_filter": [
+        "IT",
+        "two",
+        "American"
+      ],
+      "unclassified": []
+    },
+    "containment_in_10_context_paragraphs_or_baseline_path": {
+      "context_norm_sub": 273,
+      "context_raw_sub": 273,
+      "bm25_path_norm_sub": 108,
+      "tfidf_path_norm_sub": 96,
+      "bm25_path_raw_sub": 107,
+      "tfidf_path_raw_sub": 96
+    },
+    "containment_note": "norm_sub 指对文本与答案统一做 common.norm（小写、非字母数字转空格、压缩空白，不去冠词）后判连续子串；raw_sub 指小写原文子串。"
+  },
+  "candidate_size_K": {
+    "min": 12,
+    "max": 50,
+    "mean": 47.905,
+    "sd": 3.451952346136893
+  },
+  "retrievers": {
+    "bm25": {
+      "summary_frac_edges_critical_macro": 0.775,
+      "strata": {
+        "strict_in": {
+          "n": 127,
+          "n_correct": 19,
+          "n_wrong": 108,
+          "em": 0.14960629921259844,
+          "mean_H": 5.12859875111953,
+          "sd_H": 0.4456615742010697,
+          "mean_H0": 5.573599090405147,
+          "mean_drop": 0.4450003392856178,
+          "mean_sf_f1": 0.4135170603674541
+        },
+        "strict_out": {
+          "n": 273,
+          "n_correct": 0,
+          "n_wrong": 273,
+          "em": 0.0,
+          "mean_H": 5.214219889145197,
+          "sd_H": 0.32136652169426716,
+          "mean_H0": 5.576332871306242,
+          "mean_drop": 0.3621129821610452,
+          "mean_sf_f1": 0.3932408860980289
+        },
+        "loose_in": {
+          "n": 273,
+          "n_correct": 19,
+          "n_wrong": 254,
+          "em": 0.0695970695970696,
+          "mean_H": 5.17106775938092,
+          "sd_H": 0.3743824015596954,
+          "mean_H0": 5.577009416991698,
+          "mean_drop": 0.40594165761077755,
+          "mean_sf_f1": 0.40566893424036277
+        },
+        "loose_out": {
+          "n": 127,
+          "n_correct": 0,
+          "n_wrong": 127,
+          "em": 0.0,
+          "mean_H": 5.221358841085259,
+          "sd_H": 0.35014516418824976,
+          "mean_H0": 5.572144783537988,
+          "mean_drop": 0.3507859424527285,
+          "mean_sf_f1": 0.3868016497937757
+        },
+        "partial_token_only": {
+          "n": 148,
+          "n_correct": 0,
+          "n_wrong": 148,
+          "em": 0.0,
+          "mean_H": 5.209832364550295,
+          "sd_H": 0.29237201031849247,
+          "mean_H0": 5.580642245886282,
+          "mean_drop": 0.3708098813359867,
+          "mean_sf_f1": 0.40065958815958813
+        }
+      },
+      "strict_in_corr": {
+        "r": -0.0672181510874408,
+        "p": 0.45273083680727044,
+        "ci_fisher": [
+          -0.23864129371985437,
+          0.10826750052385041
+        ],
+        "ci_boot": [
+          -0.23132543660715588,
+          0.139236085462292
+        ]
+      },
+      "strict_out_em": {
+        "n_wrong": 273,
+        "frac_wrong_in_strict_out": 1.0
+      },
+      "strict1_loose0_cell": {
+        "n": 2,
+        "n_correct": 0,
+        "examples": [
+          [
+            "\"Alceste\"",
+            "Euridice"
+          ],
+          [
+            "\"Mona Leaves-a\"",
+            "The Tracey Ullman Show"
+          ]
+        ]
+      },
+      "high_low_drop_overall": {
+        "median_drop": 0.2926133406997069,
+        "n_hi": 200,
+        "n_lo": 200,
+        "em_hi": 0.035,
+        "em_lo": 0.06,
+        "diff_hi_minus_lo": -0.024999999999999994,
+        "ci_diff": [
+          -0.0666182820404687,
+          0.01661828204046871
+        ],
+        "fisher_p": 0.3474543085179404
+      },
+      "high_low_drop_strict_in": {
+        "median_drop": 0.3188143314388743,
+        "n_hi": 63,
+        "n_lo": 64,
+        "em_hi": 0.1111111111111111,
+        "em_lo": 0.1875,
+        "diff_hi_minus_lo": -0.0763888888888889,
+        "ci_diff": [
+          -0.1995429800283826,
+          0.046765202250604807
+        ],
+        "fisher_p": 0.32017150892464175
+      },
+      "auc_overall": {
+        "auc": 0.4366625224478519,
+        "mannwhitney_p": 0.3517482780721741,
+        "ci_boot": [
+          0.2967157065893079,
+          0.5723269788644839
+        ]
+      },
+      "mannwhitney_p_overall": 0.3517482780721741,
+      "loose_in_corr": {
+        "r": -0.02204851288807049,
+        "p": 0.7168486145786723
+      },
+      "partial_drop_em_given_log2K": {
+        "r": -0.006598267806686645,
+        "p": 0.895468205523361
+      },
+      "partial_drop_em_given_log2K_and_strict": {
+        "r": -0.04775939376056147,
+        "p": 0.3419382380753228
+      },
+      "partial_drop_em_given_strict": {
+        "r": -0.04763157529596007,
+        "p": 0.34262381920042756
+      },
+      "prior_log2K": {
+        "min": 3.584962500721156,
+        "max": 5.643856189774724,
+        "mean": 5.575464895870144,
+        "sd": 0.16173664080151504,
+        "r_drop_log2K": 0.0046437810432668055,
+        "r_log2K_em": 0.01711448282705513
+      },
+      "normalized_drop_vs_em": {
+        "r": -0.006900714887717152,
+        "p": 0.8905691857751594,
+        "ci_fisher": [
+          -0.1048832567622128,
+          0.09121451444862179
+        ],
+        "spearman_r": -0.047381890623753066,
+        "spearman_p": 0.34455517621865245
+      },
+      "normalized_H_vs_em": {
+        "r": 0.006900714887717263,
+        "p": 0.8905691857751552
+      },
+      "normalized_drop_vs_sf1": {
+        "r": 0.19482365260063456,
+        "p": 8.784511595535973e-05
+      },
+      "ablation_counts": {
+        "n_units": 1197,
+        "nec_pos": 927,
+        "nec_neg": 270,
+        "nec_zero": 0,
+        "nec_pos_pooled_frac": 0.7744360902255639
+      },
+      "last_position_decomposition": {
+        "n_last": 400,
+        "n_total": 1197,
+        "last_frac": 0.3341687552213868,
+        "last_max_abs_diff": 0.0,
+        "last_eq_1e6_n": 400,
+        "nonlast_n": 797,
+        "nonlast_eq_1e6_n": 0,
+        "nonlast_pearson_r": 0.7818489020576642,
+        "nonlast_pearson_p": 2.7251558387301597e-165,
+        "nonlast_spearman_r": 0.7010087589900089,
+        "nonlast_mad": 0.0849357257425448,
+        "nonlast_strict_opp_n": 170,
+        "nonlast_strict_opp_frac": 0.21329987452948557
+      },
+      "sign_opposite": {
+        "strict_product_lt0_n": 170,
+        "strict_frac": 0.14202172096908938,
+        "sign_fn_diff_n": 170,
+        "sign_fn_diff_frac": 0.14202172096908938,
+        "zero_nec_with_nonzero_ig_n": 0,
+        "zero_ig_with_nonzero_nec_n": 0
+      },
+      "redundancy": {
+        "baseline_pooled_n": 0,
+        "baseline_pooled_tot": 1197,
+        "baseline_pooled_frac": 0.0,
+        "baseline_macro_frac": 0.0,
+        "improved_pooled_n": 1,
+        "improved_pooled_tot": 1190,
+        "improved_pooled_frac": 0.0008403361344537816,
+        "improved_macro_frac": 0.0008333333333333333
+      },
+      "path_and_tokens": {
+        "baseline": {
+          "path_len_mean": 2.9925,
+          "path_len_dist": {
+            "1": 1,
+            "2": 1,
+            "3": 398
+          },
+          "tokens_mean": 76.0325
+        },
+        "improved": {
+          "path_len_mean": 2.975,
+          "path_len_dist": {
+            "1": 2,
+            "2": 6,
+            "3": 392
+          },
+          "tokens_mean": 75.115
+        }
+      },
+      "hop_means": {
+        "1": {
+          "n": 400,
+          "mean": 0.20114909883205623
+        },
+        "2": {
+          "n": 399,
+          "mean": 0.12887055123050709
+        },
+        "3": {
+          "n": 398,
+          "mean": 0.05902738126995972
+        }
+      },
+      "mean_ig_pooled": 0.12980107537112684,
+      "mean_nec_pooled": 0.09246095135120544,
+      "c1_max_dev": 0.0,
+      "c2_r": 0.7965800309771943,
+      "c2_mad": 0.0565528599973335,
+      "c2_eq_frac": 0.3341687552213868
+    },
+    "tfidf": {
+      "summary_frac_edges_critical_macro": 0.8275,
+      "strata": {
+        "strict_in": {
+          "n": 127,
+          "n_correct": 18,
+          "n_wrong": 109,
+          "em": 0.14173228346456693,
+          "mean_H": 5.10929456176847,
+          "sd_H": 0.43904949735319604,
+          "mean_H0": 5.573599090405147,
+          "mean_drop": 0.4643045286366777,
+          "mean_sf_f1": 0.36239220097487823
+        },
+        "strict_out": {
+          "n": 273,
+          "n_correct": 0,
+          "n_wrong": 273,
+          "em": 0.0,
+          "mean_H": 5.171699232781391,
+          "sd_H": 0.348985913901443,
+          "mean_H0": 5.576332871306242,
+          "mean_drop": 0.4046336385248512,
+          "mean_sf_f1": 0.33448456305599156
+        },
+        "loose_in": {
+          "n": 273,
+          "n_correct": 18,
+          "n_wrong": 255,
+          "em": 0.06593406593406594,
+          "mean_H": 5.13679873923175,
+          "sd_H": 0.38893808151000997,
+          "mean_H0": 5.577009416991698,
+          "mean_drop": 0.44021067775994654,
+          "mean_sf_f1": 0.3567939996511425
+        },
+        "loose_out": {
+          "n": 127,
+          "n_correct": 0,
+          "n_wrong": 127,
+          "em": 0.0,
+          "mean_H": 5.184316882548404,
+          "sd_H": 0.36125796070126276,
+          "mean_H0": 5.572144783537988,
+          "mean_drop": 0.3878279009895829,
+          "mean_sf_f1": 0.3144356955380577
+        },
+        "partial_token_only": {
+          "n": 148,
+          "n_correct": 0,
+          "n_wrong": 148,
+          "em": 0.0,
+          "mean_H": 5.161892144167038,
+          "sd_H": 0.33547750461021186,
+          "mean_H0": 5.580642245886282,
+          "mean_drop": 0.4187501017192433,
+          "mean_sf_f1": 0.35437580437580435
+        }
+      },
+      "strict_in_corr": {
+        "r": -0.08568265637946244,
+        "p": 0.3381585069756431,
+        "ci_fisher": [
+          -0.25607784386840965,
+          0.08987674811715379
+        ],
+        "ci_boot": [
+          -0.20694646193700866,
+          0.06541325801546327
+        ]
+      },
+      "strict_out_em": {
+        "n_wrong": 273,
+        "frac_wrong_in_strict_out": 1.0
+      },
+      "strict1_loose0_cell": {
+        "n": 2,
+        "n_correct": 0,
+        "examples": [
+          [
+            "\"Alceste\"",
+            "Euridice"
+          ],
+          [
+            "\"Mona Leaves-a\"",
+            "Mother Simpson"
+          ]
+        ]
+      },
+      "high_low_drop_overall": {
+        "median_drop": 0.32157721049974786,
+        "n_hi": 200,
+        "n_lo": 200,
+        "em_hi": 0.04,
+        "em_lo": 0.05,
+        "diff_hi_minus_lo": -0.010000000000000002,
+        "ci_diff": [
+          -0.0506197882810829,
+          0.030619788281082895
+        ],
+        "fisher_p": 0.8102155801027139
+      },
+      "high_low_drop_strict_in": {
+        "median_drop": 0.3163393453129233,
+        "n_hi": 63,
+        "n_lo": 64,
+        "em_hi": 0.12698412698412698,
+        "em_lo": 0.15625,
+        "diff_hi_minus_lo": -0.029265873015873023,
+        "ci_diff": [
+          -0.15039967209256755,
+          0.0918679260608215
+        ],
+        "fisher_p": 0.7999931461923677
+      },
+      "auc_overall": {
+        "auc": 0.4650959860383944,
+        "mannwhitney_p": 0.6173295427338812,
+        "ci_boot": [
+          0.33595113438045376,
+          0.5898778359511344
+        ]
+      },
+      "mannwhitney_p_overall": 0.6173295427338812,
+      "loose_in_corr": {
+        "r": -0.046242865222041074,
+        "p": 0.44668162361487707
+      },
+      "partial_drop_em_given_log2K": {
+        "r": -0.028581832574283525,
+        "p": 0.5691886766841528
+      },
+      "partial_drop_em_given_log2K_and_strict": {
+        "r": -0.057221225039279344,
+        "p": 0.2547437323681731
+      },
+      "partial_drop_em_given_strict": {
+        "r": -0.05662578923661144,
+        "p": 0.25912729579379434
+      },
+      "prior_log2K": {
+        "min": 3.584962500721156,
+        "max": 5.643856189774724,
+        "mean": 5.575464895870144,
+        "sd": 0.16173664080151504,
+        "r_drop_log2K": 0.018176885155463587,
+        "r_log2K_em": 0.0256367320090112
+      },
+      "normalized_drop_vs_em": {
+        "r": -0.029602900116517568,
+        "p": 0.5549663825294484,
+        "ci_fisher": [
+          -0.12728693836987526,
+          0.06864987771441959
+        ],
+        "spearman_r": -0.026945345762148094,
+        "spearman_p": 0.5910479910776225
+      },
+      "normalized_H_vs_em": {
+        "r": 0.029602900116517967,
+        "p": 0.554966382529447
+      },
+      "normalized_drop_vs_sf1": {
+        "r": 0.131067079039265,
+        "p": 0.008678429044214453
+      },
+      "ablation_counts": {
+        "n_units": 1193,
+        "nec_pos": 986,
+        "nec_neg": 204,
+        "nec_zero": 3,
+        "nec_pos_pooled_frac": 0.826487845766974
+      },
+      "last_position_decomposition": {
+        "n_last": 400,
+        "n_total": 1193,
+        "last_frac": 0.3352891869237217,
+        "last_max_abs_diff": 0.0,
+        "last_eq_1e6_n": 400,
+        "nonlast_n": 793,
+        "nonlast_eq_1e6_n": 3,
+        "nonlast_pearson_r": 0.7995460235408834,
+        "nonlast_pearson_p": 2.590102238461534e-177,
+        "nonlast_spearman_r": 0.7739031437767921,
+        "nonlast_mad": 0.07825854483944325,
+        "nonlast_strict_opp_n": 131,
+        "nonlast_strict_opp_frac": 0.16519546027742749
+      },
+      "sign_opposite": {
+        "strict_product_lt0_n": 131,
+        "strict_frac": 0.10980720871751885,
+        "sign_fn_diff_n": 133,
+        "sign_fn_diff_frac": 0.11148365465213747,
+        "zero_nec_with_nonzero_ig_n": 0,
+        "zero_ig_with_nonzero_nec_n": 2
+      },
+      "redundancy": {
+        "baseline_pooled_n": 6,
+        "baseline_pooled_tot": 1193,
+        "baseline_pooled_frac": 0.005029337803855826,
+        "baseline_macro_frac": 0.005,
+        "improved_pooled_n": 5,
+        "improved_pooled_tot": 1196,
+        "improved_pooled_frac": 0.004180602006688963,
+        "improved_macro_frac": 0.004166666666666667
+      },
+      "path_and_tokens": {
+        "baseline": {
+          "path_len_mean": 2.9825,
+          "path_len_dist": {
+            "1": 2,
+            "2": 3,
+            "3": 395
+          },
+          "tokens_mean": 68.0125
+        },
+        "improved": {
+          "path_len_mean": 2.99,
+          "path_len_dist": {
+            "1": 0,
+            "2": 4,
+            "3": 396
+          },
+          "tokens_mean": 68.97
+        }
+      },
+      "hop_means": {
+        "1": {
+          "n": 400,
+          "mean": 0.21040308740215116
+        },
+        "2": {
+          "n": 398,
+          "mean": 0.14586823548444655
+        },
+        "3": {
+          "n": 395,
+          "mean": 0.06889839435562595
+        }
+      },
+      "mean_ig_pooled": 0.14202150750556786,
+      "mean_nec_pooled": 0.11734782993015173,
+      "c1_max_dev": 0.0,
+      "c2_r": 0.8233043746360089,
+      "c2_mad": 0.05201930097039271,
+      "c2_eq_frac": 0.33780385582564965
+    }
+  },
+  "mc_power": {
+    "overall_n400_p19": {
+      "n": 400,
+      "n_pos": 19,
+      "max_pb_r_at_rho1": 0.4653977557548242,
+      "by_target": {
+        "0.1": {
+          "mc_power": 0.5142,
+          "norm_power": 0.5156736020531062,
+          "mde80_norm": 0.1396881752492697
+        },
+        "0.14": {
+          "mc_power": 0.79125,
+          "norm_power": 0.801770313091292,
+          "mde80_norm": 0.1396881752492697
+        },
+        "0.2": {
+          "mc_power": 0.9769,
+          "norm_power": 0.9812121589871021,
+          "mde80_norm": 0.1396881752492697
+        },
+        "0.3": {
+          "mc_power": 0.99985,
+          "norm_power": 0.9999870705943303,
+          "mde80_norm": 0.1396881752492697
+        }
+      }
+    },
+    "strict_n127_p19": {
+      "n": 127,
+      "n_pos": 19,
+      "max_pb_r_at_rho1": 0.6525375004954866,
+      "by_target": {
+        "0.1": {
+          "mc_power": 0.20425,
+          "norm_power": 0.20074919838575275,
+          "mde80_norm": 0.2464124959513724
+        },
+        "0.14": {
+          "mc_power": 0.35285,
+          "norm_power": 0.34822408881147526,
+          "mde80_norm": 0.2464124959513724
+        },
+        "0.2": {
+          "mc_power": 0.61845,
+          "norm_power": 0.6169967385422284,
+          "mde80_norm": 0.2464124959513724
+        },
+        "0.3": {
+          "mc_power": 0.9331,
+          "norm_power": 0.9314530614258403,
+          "mde80_norm": 0.2464124959513724
+        }
+      }
+    }
+  },
+  "bm25_cases": {
+    "Who was known by his stage name Aladin and he": {
+      "qid": "5a85b2d95542997b5ce40028",
+      "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+      "gold": "Eenasul Fateh",
+      "pred": "April",
+      "em": 0.0,
+      "answer_f1": 0.0,
+      "sf_f1": 0.4,
+      "K_Q": 47,
+      "log2K": 5.554588851677638,
+      "H_full": 5.309855087331656,
+      "drop": 0.24473376434598393,
+      "h_norm_resid": 0.9559402557271066,
+      "ig": [
+        0.25151921120640797,
+        -0.005664316871155428,
+        -0.00112112998926861
+      ],
+      "necessity": [
+        -0.057077568906866105,
+        0.0057469805292855725,
+        -0.00112112998926861
+      ],
+      "idx_gold_in_space": 42,
+      "prefixes": [
+        {
+          "L": 0,
+          "H": 5.55458885167764,
+          "top3": [
+            [
+              "Comer",
+              0.02127659574468085
+            ],
+            [
+              "Las Vegas",
+              0.02127659574468085
+            ],
+            [
+              "Method Man",
+              0.02127659574468085
+            ]
+          ],
+          "p_gold": 0.02127659574468085,
+          "p_pred": 0.02127659574468085,
+          "s_gold": 0.0,
+          "s_pred": 0.0
+        },
+        {
+          "L": 1,
+          "H": 5.303069640471232,
+          "top3": [
+            [
+              "April",
+              0.07047680200517221
+            ],
+            [
+              "Bangladeshi-British",
+              0.07047680200517221
+            ],
+            [
+              "Bengali",
+              0.07047680200517221
+            ]
+          ],
+          "p_gold": 0.07047680200517221,
+          "p_pred": 0.07047680200517221,
+          "s_gold": 0.5214285714170919,
+          "s_pred": 0.5214285714170919
+        },
+        {
+          "L": 2,
+          "H": 5.308733957342388,
+          "top3": [
+            [
+              "April",
+              0.0660523463412337
+            ],
+            [
+              "Bangladeshi-British",
+              0.0660523463412337
+            ],
+            [
+              "Bengali",
+              0.0660523463412337
+            ]
+          ],
+          "p_gold": 0.0660523463412337,
+          "p_pred": 0.0660523463412337,
+          "s_gold": 0.5214285714170919,
+          "s_pred": 0.5214285714170919
+        },
+        {
+          "L": 3,
+          "H": 5.309855087331656,
+          "top3": [
+            [
+              "April",
+              0.06382150609511504
+            ],
+            [
+              "Bangladeshi-British",
+              0.06382150609511504
+            ],
+            [
+              "Bengali",
+              0.06382150609511504
+            ]
+          ],
+          "p_gold": 0.06382150609511504,
+          "p_pred": 0.06382150609511504,
+          "s_gold": 0.5214285714170919,
+          "s_pred": 0.5214285714170919
+        }
+      ],
+      "strict_cov": 1,
+      "loose_cov": 1
+    },
+    "Tysons Galleria is located in what county?": {
+      "qid": "5a80b3a9554299485f5986cc",
+      "question": "Tysons Galleria is located in what county?",
+      "gold": "Fairfax County",
+      "pred": "The Galleria",
+      "em": 0.0,
+      "answer_f1": 0.0,
+      "sf_f1": 0.4,
+      "K_Q": 48,
+      "log2K": 5.584962500721156,
+      "H_full": 5.424097372945244,
+      "drop": 0.16086512777591633,
+      "h_norm_resid": 0.9711967398608066,
+      "ig": [
+        0.10704533173740405,
+        0.023805355311985466,
+        0.030014440726526814
+      ],
+      "necessity": [
+        -0.03953308224580532,
+        0.030779485279891716,
+        0.030014440726526814
+      ],
+      "idx_gold_in_space": -1,
+      "prefixes": [
+        {
+          "L": 0,
+          "H": 5.5849625007211605,
+          "top3": [
+            [
+              "West McLean",
+              0.020833333333333332
+            ],
+            [
+              "Located",
+              0.020833333333333332
+            ],
+            [
+              "Tysons Corner Center",
+              0.020833333333333332
+            ]
+          ],
+          "p_gold": 0.0,
+          "p_pred": 0.020833333333333332,
+          "s_gold": 0.0,
+          "s_pred": 0.0
+        },
+        {
+          "L": 1,
+          "H": 5.4779171689837565,
+          "top3": [
+            [
+              "Tysons, Virginia",
+              0.05394014583272063
+            ],
+            [
+              "McLean, Virginia",
+              0.05394014583272063
+            ],
+            [
+              "Tysons Corner Center",
+              0.036247104178422966
+            ]
+          ],
+          "p_gold": 0.0,
+          "p_pred": 0.029713507173351018,
+          "s_gold": 0.0,
+          "s_pred": 0.20869565216918715
+        },
+        {
+          "L": 2,
+          "H": 5.454111813671771,
+          "top3": [
+            [
+              "Tysons, Virginia",
+              0.04850992916255496
+            ],
+            [
+              "McLean, Virginia",
+              0.04850992916255496
+            ],
+            [
+              "The Galleria",
+              0.045491018665445186
+            ]
+          ],
+          "p_gold": 0.0,
+          "p_pred": 0.045491018665445186,
+          "s_gold": 0.0,
+          "s_pred": 0.3949025487179386
+        },
+        {
+          "L": 3,
+          "H": 5.424097372945244,
+          "top3": [
+            [
+              "The Galleria",
+              0.06011380909343479
+            ],
+            [
+              "Poughkeepsie Galleria",
+              0.04991385106426218
+            ],
+            [
+              "Tysons, Virginia",
+              0.044194974569004314
+            ]
+          ],
+          "p_gold": 0.0,
+          "p_pred": 0.06011380909343479,
+          "s_gold": 0.0,
+          "s_pred": 0.5250612788736453
+        }
+      ],
+      "strict_cov": 0,
+      "loose_cov": 1
+    },
+    "Which musician who first became famous in the": {
+      "qid": "5ae612f3554299546bf83065",
+      "question": "Which musician who first became famous in the late 1960s and early 1970s is Inner Secrets  the ninth studio album by",
+      "gold": "Carlos Santana",
+      "pred": "Santana",
+      "em": 0.0,
+      "answer_f1": 0.6666666666666666,
+      "sf_f1": 0.8,
+      "K_Q": 46,
+      "log2K": 5.523561956057013,
+      "H_full": 3.560387561962007,
+      "drop": 1.9631743940950024,
+      "h_norm_resid": 0.6445818097609581,
+      "ig": [
+        0.9018370739947219,
+        0.3983384355213948,
+        0.6629988845788857
+      ],
+      "necessity": [
+        1.6468788807717933,
+        0.1372061970179863,
+        0.6629988845788857
+      ],
+      "idx_gold_in_space": 16,
+      "prefixes": [
+        {
+          "L": 0,
+          "H": 5.5235619560570095,
+          "top3": [
+            [
+              "Santana",
+              0.021739130434782608
+            ],
+            [
+              "Latin",
+              0.021739130434782608
+            ],
+            [
+              "Audrey Flack",
+              0.021739130434782608
+            ]
+          ],
+          "p_gold": 0.021739130434782608,
+          "p_pred": 0.021739130434782608,
+          "s_gold": 0.0,
+          "s_pred": 0.0
+        },
+        {
+          "L": 1,
+          "H": 4.621724882062288,
+          "top3": [
+            [
+              "Santana",
+              0.30258314970358763
+            ],
+            [
+              "Carlos Santana",
+              0.06386685714735144
+            ],
+            [
+              "In The Netherlands",
+              0.0380264526862349
+            ]
+          ],
+          "p_gold": 0.06386685714735144,
+          "p_pred": 0.30258314970358763,
+          "s_gold": 0.5444444443950617,
+          "s_pred": 1.0888888887901234
+        },
+        {
+          "L": 2,
+          "H": 4.223386446540893,
+          "top3": [
+            [
+              "Santana",
+              0.3841201503136113
+            ],
+            [
+              "Carlos Santana",
+              0.06506082617318858
+            ],
+            [
+              "In The Netherlands",
+              0.041685909685999875
+            ]
+          ],
+          "p_gold": 0.06506082617318858,
+          "p_pred": 0.3841201503136113,
+          "s_gold": 0.6214714714213583,
+          "s_pred": 1.2429429428427166
+        },
+        {
+          "L": 3,
+          "H": 3.560387561962007,
+          "top3": [
+            [
+              "Santana",
+              0.49397152217401724
+            ],
+            [
+              "Carlos Santana",
+              0.08366703832753937
+            ],
+            [
+              "In The Netherlands",
+              0.04378558681714552
+            ]
+          ],
+          "p_gold": 0.08366703832753937,
+          "p_pred": 0.49397152217401724,
+          "s_gold": 0.833971471416801,
+          "s_pred": 1.4554429428381592
+        }
+      ],
+      "strict_cov": 1,
+      "loose_cov": 1
+    },
+    "Löwenbräu and Bürgerbräukeller are both locat": {
+      "qid": "5ab938fb554299131ca422ce",
+      "question": "Löwenbräu and Bürgerbräukeller are both located where?",
+      "gold": "Germany",
+      "pred": "Munich",
+      "em": 0.0,
+      "answer_f1": 0.0,
+      "sf_f1": 0.4,
+      "K_Q": 12,
+      "log2K": 3.584962500721156,
+      "H_full": 3.351944702490129,
+      "drop": 0.23301779823102686,
+      "h_norm_resid": 0.9350013289722967,
+      "ig": [
+        0.3202998674578339,
+        -0.03201087907002664,
+        -0.05527119015678039
+      ],
+      "necessity": [
+        0.09876436674557176,
+        -0.013526363048893764,
+        -0.05527119015678039
+      ],
+      "idx_gold_in_space": 6,
+      "prefixes": [
+        {
+          "L": 0,
+          "H": 3.584962500721156,
+          "top3": [
+            [
+              "Munich",
+              0.08333333333333333
+            ],
+            [
+              "After",
+              0.08333333333333333
+            ],
+            [
+              "Anheuser-Busch InBev",
+              0.08333333333333333
+            ]
+          ],
+          "p_gold": 0.08333333333333333,
+          "p_pred": 0.08333333333333333,
+          "s_gold": 0.0,
+          "s_pred": 0.0
+        },
+        {
+          "L": 1,
+          "H": 3.264662633263322,
+          "top3": [
+            [
+              "Munich",
+              0.22487615229372607
+            ],
+            [
+              "Germany",
+              0.22487615229372607
+            ],
+            [
+              "Bürgerbräukeller",
+              0.07576509727931262
+            ]
+          ],
+          "p_gold": 0.22487615229372607,
+          "p_pred": 0.22487615229372607,
+          "s_gold": 0.507692307668639,
+          "s_pred": 0.507692307668639
+        },
+        {
+          "L": 2,
+          "H": 3.296673512333349,
+          "top3": [
+            [
+              "Munich",
+              0.21247576275454533
+            ],
+            [
+              "Germany",
+              0.21247576275454533
+            ],
+            [
+              "After",
+              0.092770361948683
+            ]
+          ],
+          "p_gold": 0.21247576275454533,
+          "p_pred": 0.21247576275454533,
+          "s_gold": 0.507692307668639,
+          "s_pred": 0.507692307668639
+        },
+        {
+          "L": 3,
+          "H": 3.351944702490129,
+          "top3": [
+            [
+              "Munich",
+              0.1976323337282085
+            ],
+            [
+              "Germany",
+              0.1976323337282085
+            ],
+            [
+              "After",
+              0.08628948024490196
+            ]
+          ],
+          "p_gold": 0.1976323337282085,
+          "p_pred": 0.1976323337282085,
+          "s_gold": 0.507692307668639,
+          "s_pred": 0.507692307668639
+        }
+      ],
+      "strict_cov": 1,
+      "loose_cov": 1,
+      "p_munich": 0.1976323337282085,
+      "p_germany": 0.1976323337282085,
+      "idx_munich": 0,
+      "idx_germany": 6
+    },
+    "A Wind in the Door is part of a series writte": {
+      "qid": "5ab870ee5542990e739ec8f6",
+      "question": "A Wind in the Door is part of a series written by who?",
+      "gold": "Madeleine L'Engle",
+      "pred": "Madeleine L'Engle",
+      "em": 1.0,
+      "answer_f1": 1.0,
+      "sf_f1": 0.0,
+      "K_Q": 49,
+      "log2K": 5.614709844115208,
+      "H_full": 5.343519130370022,
+      "drop": 0.27119071374518633,
+      "h_norm_resid": 0.9516999593435052,
+      "ig": [
+        0.1935549351995558,
+        0.04269099612859861,
+        0.03494478241703192
+      ],
+      "necessity": [
+        -0.022793051121914765,
+        0.047018663580610465,
+        0.03494478241703192
+      ],
+      "idx_gold_in_space": 5,
+      "prefixes": [
+        {
+          "L": 0,
+          "H": 5.614709844115208,
+          "top3": [
+            [
+              "Stigma",
+              0.02040816326530612
+            ],
+            [
+              "Wind",
+              0.02040816326530612
+            ],
+            [
+              "Hepburn",
+              0.02040816326530612
+            ]
+          ],
+          "p_gold": 0.02040816326530612,
+          "p_pred": 0.02040816326530612,
+          "s_gold": 0.0,
+          "s_pred": 0.0
+        },
+        {
+          "L": 1,
+          "H": 5.4211549089156525,
+          "top3": [
+            [
+              "Madeleine L'Engle",
+              0.10782694865816855
+            ],
+            [
+              "A Wrinkle",
+              0.04160193424454043
+            ],
+            [
+              "Close the Last Door",
+              0.04160193424454043
+            ]
+          ],
+          "p_gold": 0.10782694865816855,
+          "p_pred": 0.10782694865816855,
+          "s_gold": 0.6666666666355556,
+          "s_pred": 0.6666666666355556
+        },
+        {
+          "L": 2,
+          "H": 5.378463912787054,
+          "top3": [
+            [
+              "Madeleine L'Engle",
+              0.09653136548166333
+            ],
+            [
+              "A Wrinkle",
+              0.059015758082888885
+            ],
+            [
+              "Close the Last Door",
+              0.046882560607549056
+            ]
+          ],
+          "p_gold": 0.09653136548166333,
+          "p_pred": 0.09653136548166333,
+          "s_gold": 0.6666666666355556,
+          "s_pred": 0.6666666666355556
+        },
+        {
+          "L": 3,
+          "H": 5.343519130370022,
+          "top3": [
+            [
+              "Madeleine L'Engle",
+              0.09273343972233407
+            ],
+            [
+              "A Wrinkle",
+              0.07768669141497549
+            ],
+            [
+              "Close the Last Door",
+              0.04503801522371163
+            ]
+          ],
+          "p_gold": 0.09273343972233407,
+          "p_pred": 0.09273343972233407,
+          "s_gold": 0.6666666666355556,
+          "s_pred": 0.6666666666355556
+        }
+      ],
+      "strict_cov": 1,
+      "loose_cov": 1
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "bm25": {
+    "max_shift_decomp_abs_err": 1.942890293094024e-16,
+    "max_nec_def_abs_err": 0.0,
+    "max_last_identity_abs_err": 0.0,
+    "max_telescoping_abs_err": 0.0,
+    "nonlast": {
+      "n": 797,
+      "n_equal_1e6": 0,
+      "n_strict_opp": 170,
+      "frac_strict_opp": 0.21329987452948557,
+      "pearson_r": 0.781848902057664
+    }
+  },
+  "tfidf": {
+    "max_shift_decomp_abs_err": 2.7755575615628914e-16,
+    "max_nec_def_abs_err": 0.0,
+    "max_last_identity_abs_err": 0.0,
+    "max_telescoping_abs_err": 0.0,
+    "nonlast": {
+      "n": 793,
+      "n_equal_1e6": 3,
+      "n_strict_opp": 131,
+      "frac_strict_opp": 0.16519546027742749,
+      "pearson_r": 0.7995460235408836
+    }
+  },
+  "mde80_fisher_z": {
+    "n400": 0.1396881752492697,
+    "n127": 0.2464124959513724
+  }
+}
