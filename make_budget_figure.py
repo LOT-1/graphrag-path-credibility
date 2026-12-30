@@ -47,9 +47,9 @@ DARK = "#555555"
 MID = "#a6a6a6"
 LIGHT = "#e6e6e6"
 
-fig, axes = plt.subplots(1, 3, figsize=(6.3, 2.15), dpi=300,
-                         gridspec_kw={"width_ratios": [1.25, 1.0, 1.0], "wspace": 0.34})
-fig.subplots_adjust(left=0.075, right=0.985, top=0.84, bottom=0.28)
+fig, axes = plt.subplots(1, 2, figsize=(6.3, 1.82), dpi=300,
+                         gridspec_kw={"width_ratios": [1.25, 1.0], "wspace": 0.28})
+fig.subplots_adjust(left=0.075, right=0.985, top=0.84, bottom=0.29)
 
 # (a) 失败预算
 ax = axes[0]
@@ -82,36 +82,11 @@ shares = [s["ig_unreachable_share"] * 100 for _, s in cfg]
 for i, sh in enumerate(shares):
     ax.bar(i, sh, color=DARK, edgecolor=INK, linewidth=0.5, width=0.62)
     ax.bar(i, 100 - sh, bottom=sh, color=LIGHT, edgecolor=INK, linewidth=0.5, width=0.62, hatch="///")
-    ax.text(i, sh / 2, f"{sh:.1f}%", ha="center", va="center", color="white", fontsize=6.5)
-    ax.text(i, sh + (100 - sh) / 2, f"{100 - sh:.1f}%", ha="center", va="center", color=INK, fontsize=6.3)
 ax.set_xticks(xs)
 ax.set_xticklabels([c[0] for c in cfg], fontsize=6.3)
 ax.set_ylim(0, 108)
 ax.set_ylabel("占总信息增益比例（%）")
 ax.set_title("(b) 熵降来自哪一层", fontweight="bold", pad=4)
-ax.spines["top"].set_visible(False)
-ax.spines["right"].set_visible(False)
-
-# (c) 置信度与准确率
-ax = axes[2]
-labels = ["BM25", "TF-IDF"]
-for gi, (tag, R) in enumerate([("BM25", BM), ("TF-IDF", TF)]):
-    b, im = R["summary"]["baseline"], R["summary"]["improved"]
-    x0 = gi * 2
-    vals = [(x0, b["mean_p_top"], DARK), (x0 + 0.72, im["mean_p_top"], MID),
-            (x0 + 1.44, b["em"], "white"), (x0 + 2.16, im["em"], "white")]
-    for j, (x, v, col) in enumerate(vals):
-        ax.bar(x, v, width=0.62, color=col, edgecolor=INK, linewidth=0.5,
-               hatch=None if col != "white" else "///")
-        ax.text(x, v + (0.020 if j == 3 else 0.004), f"{v:.3f}",
-                ha="center", va="bottom", fontsize=5.6)
-ax.set_xticks([0.36, 2.36])
-ax.set_xticklabels(labels)
-ax.set_ylim(0, 0.165)
-ax.set_ylabel("比例")
-ax.set_title("(c) 最高候选概率与精确匹配", fontweight="bold", pad=4)
-ax.text(1.0, -0.30, "深/浅灰：置信度　斜线白：精确匹配",
-        transform=ax.transAxes, fontsize=5.9, ha="right", va="top")
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
