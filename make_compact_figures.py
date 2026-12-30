@@ -224,12 +224,12 @@ b0 = FancyBboxPatch((6, 56), 104, 97, boxstyle="round,pad=1.5,rounding_size=8",
 ax.add_patch(b0)
 ax.text(58, 140, "输入", ha="center", va="center", fontsize=8.2, fontweight="bold")
 ax.plot([15, 101], [129, 129], color=INK, lw=0.6)
-ax.text(58, 94, "问题 $Q$\n10 段候选文本\n评分与建表\n均不用真值", ha="center", va="center", fontsize=6.9, linespacing=1.38)
+ax.text(58, 94, "问题 $Q$\n10 段候选文本\n均不用真值", ha="center", va="center", fontsize=7.1, linespacing=1.5)
 
 stages = [
-    (131, "① 候选可达层", "候选集 $\\mathcal{A}_Q$（$K_Q$ 个）\n判据：$\\nu(a)=\\nu(a^*)$\n决定 EM 的理论上限\n失效：正则、截断与过滤"),
-    (302, "② 证据覆盖层", "路径 $P=(Z_1,\\dots,Z_L)$\n判据：支撑事实 SF-F1\n反映来源与证据吻合度\n失效：捷径句与干扰句"),
-    (473, "③ 分布与裁决层", "代理分布 $\\hat p(a\\mid Q,P)$\n判据：交叉熵与校准误差\n决定概率形状与落点\n失效：部分覆盖与平局"),
+    (131, "① 候选可达层", "候选集 $\\mathcal{A}_Q$\n判据：$\\nu(a)=\\nu(a^*)$\n定 EM 上限，失效于抽取截断"),
+    (302, "② 证据覆盖层", "路径 $P=(Z_1,\\dots,Z_L)$\n判据：支撑事实 SF-F1\n看证据吻合，失效于捷径干扰"),
+    (473, "③ 分布与裁决层", "代理分布 $\\hat p(a\\mid Q,P)$\n判据：交叉熵与校准误差\n定概率落点，失效于漏抽平局"),
 ]
 for x0, title, body in stages:
     box = FancyBboxPatch((x0, 56), 150, 97, boxstyle="round,pad=1.5,rounding_size=8",
@@ -237,7 +237,7 @@ for x0, title, body in stages:
     ax.add_patch(box)
     ax.text(x0 + 75, 140, title, ha="center", va="center", fontsize=8.1, fontweight="bold")
     ax.plot([x0 + 9, x0 + 141], [129, 129], color=INK, lw=0.6)
-    ax.text(x0 + 75, 94, body, ha="center", va="center", fontsize=6.9, linespacing=1.38)
+    ax.text(x0 + 75, 94, body, ha="center", va="center", fontsize=6.8, linespacing=1.45)
 
 for xa, xb in [(112, 129), (282, 300), (453, 471)]:
     ax.add_patch(FancyArrowPatch((xa, 104), (xb, 104), arrowstyle="-|>", mutation_scale=6.2,
@@ -251,19 +251,19 @@ ax.text(bx0 + bw / 2, 39.5, "路径总熵降 $\\Delta H=\\log_2 K_Q-\\hat H(A\\m
         ha="center", va="center", fontsize=7.5, fontweight="bold")
 col_w = bw / 3.0
 centers = [bx0 + (i + 0.5) * col_w for i in range(3)]
-ax.text(centers[0], 18.5, "近乎失明\n残余熵均值仅差 0.086 bits", ha="center", va="center", fontsize=6.8, linespacing=1.3)
-ax.text(centers[1], 18.5, "弱正相关\nBM25 0.191；TF-IDF 0.124", ha="center", va="center", fontsize=6.8, linespacing=1.3)
-ax.text(centers[2], 18.5, "只测集中性\n不含 KL 偏差；Fano 只给下界", ha="center", va="center", fontsize=6.8, linespacing=1.3)
+ax.text(centers[0], 18.5, "近乎失明\n不区分可达与否", ha="center", va="center", fontsize=6.8, linespacing=1.3)
+ax.text(centers[1], 18.5, "弱正相关\n随证据覆盖略升", ha="center", va="center", fontsize=6.8, linespacing=1.3)
+ax.text(centers[2], 18.5, "只测集中性\n不含校准偏差", ha="center", va="center", fontsize=6.8, linespacing=1.3)
 for xd in [bx0 + col_w, bx0 + 2 * col_w]:
     ax.plot([xd, xd], [5, 27], color="#888888", lw=0.6, linestyle=":")
 save_gray(fig, "fig_compact_concept.png")
 
 
 # ------------------------- 图 2：候选可达性实证审计 -------------------------
-fig = plt.figure(figsize=(6.3, 2.08))
+fig = plt.figure(figsize=(6.3, 1.76))
 
 # (a) 2x2 交叉矩阵（纯色填充 + 粗黑边，避免纹理压字与框线交叉）
-axa = fig.add_axes([0.10, 0.235, 0.205, 0.625])
+axa = fig.add_axes([0.14, 0.20, 0.25, 0.68])
 c = cross
 cells = [
     (0, 1, c["strict1_loose1"], "EM=0.152", "#CFCFCF"),
@@ -288,7 +288,7 @@ for s in axa.spines.values():
 axa.set_title("(a) 覆盖口径交叉分组", pad=5, fontweight="bold")
 
 # (b) 漏抽归因横向条形图
-axb = fig.add_axes([0.455, 0.235, 0.235, 0.625])
+axb = fig.add_axes([0.54, 0.20, 0.32, 0.68])
 diag = audit["strict_out_extraction_diagnosis"]
 ncat = diag["n_strict_out"]
 cd = diag["categories"]
@@ -301,7 +301,8 @@ hatches = ["//", "..", "xx", ""]
 yp = [3, 2, 1, 0]
 for y, v, fc, ht in zip(yp, vals, cols_fc, hatches):
     axb.barh(y, v, height=0.62, color=fc, edgecolor=INK, linewidth=0.7, hatch=ht)
-    axb.text(v + 4, y, f"{v} ({v/ncat*100:.1f}%)", va="center", ha="left", fontsize=6.8)
+    if v == vals[0]:
+        axb.text(v + 4, y, f"{v} ({v/ncat*100:.1f}%)", va="center", ha="left", fontsize=6.8)
 axb.set_yticks(yp)
 axb.set_yticklabels(cats, fontsize=7.3)
 axb.set_xlim(0, 315)
@@ -312,44 +313,14 @@ axb.spines["right"].set_visible(False)
 axb.grid(axis="x", color="#DDDDDD", linewidth=0.5, linestyle=":")
 axb.set_axisbelow(True)
 axb.set_title("(b) 严格不可达层互斥漏抽归因", pad=5, fontweight="bold")
-
-# (c) 末端残余熵分组箱线
-axc = fig.add_axes([0.815, 0.235, 0.155, 0.625])
-H = D_BM["H"]
-st = D_BM["strict"]
-data = [H[st == 1], H[st == 0]]
-bp = axc.boxplot(data, positions=[1, 2], widths=0.5, patch_artist=True, showfliers=False,
-                 medianprops=dict(color=INK, linewidth=1.1),
-                 whiskerprops=dict(color=INK, linewidth=0.8),
-                 capprops=dict(color=INK, linewidth=0.8),
-                 boxprops=dict(edgecolor=INK, linewidth=0.8))
-bp["boxes"][0].set_facecolor("#D9D9D9")
-bp["boxes"][1].set_facecolor("#FFFFFF")
-means = [float(np.mean(d)) for d in data]
-for i, m in enumerate(means, 1):
-    axc.plot(i, m, marker="D", color=INK, markersize=4.2, zorder=5)
-axc.text(1, 5.85, "EM=0.150", ha="center", va="center", fontsize=6.7)
-axc.text(2, 5.85, "EM=0", ha="center", va="center", fontsize=6.7)
-axc.set_xlim(0.42, 2.58)
-axc.set_ylim(4.15, 6.02)
-axc.set_xticks([1, 2])
-axc.set_xticklabels(["可达\n127", "不可达\n273"], fontsize=7.2)
-axc.set_yticks([4.5, 5.0, 5.5])
-axc.set_ylabel("末端残余熵 (bits)", fontsize=7.1)
-axc.spines["top"].set_visible(False)
-axc.spines["right"].set_visible(False)
-axc.set_title("(c) 残余熵几乎重合", pad=5, fontweight="bold")
 save_gray(fig, "fig_compact_coverage.png")
 
 
 # ------------------------- 图 3：增益、必要性与熵降双分离 -------------------------
-# 总高 3.65 in = 262.8 pt：底边 34 pt + 下排 73 pt + 行间距 53 pt + 上排 78 pt + 顶部 24.8 pt
-fig = plt.figure(figsize=(6.3, 3.65))
-top_bot, top_h = 160.0 / 262.8, 78.0 / 262.8
-bot_bot, bot_h = 34.0 / 262.8, 73.0 / 262.8
+fig = plt.figure(figsize=(6.3, 2.9))
 
 # (a) IG vs necessity（全范围绘制，不裁切任何点）
-ax = fig.add_axes([0.098, top_bot, 0.355, top_h])
+ax = fig.add_axes([0.098, 0.115, 0.355, 0.80])
 ig, nec, last = D_BM["ig"], D_BM["nec"], D_BM["last"]
 xmin, xmax = -0.14, 1.26
 ymin, ymax = -0.92, 1.80
@@ -375,7 +346,7 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
 # (b) 森林图
-ax = fig.add_axes([0.635, top_bot, 0.345, top_h])
+ax = fig.add_axes([0.635, 0.570, 0.345, 0.345])
 bm_r_overall = float(np.corrcoef(D_BM["drop"], D_BM["em"])[0, 1])
 tf_r_overall = float(np.corrcoef(D_TF["drop"], D_TF["em"])[0, 1])
 bm_strict_info = audit["retrievers"]["bm25"]["strict_in_corr"]
@@ -393,40 +364,22 @@ for y, (lbl, r, (lo, hi), filled) in zip(ypos, rows_f):
     ax.errorbar(r, y, xerr=[[r - lo], [hi - r]], fmt="o" if filled else "s",
                 color=INK, markerfacecolor=INK if filled else "white", markersize=4.2,
                 elinewidth=1.1, capsize=2.5, capthick=0.9, zorder=3)
-    ax.text(0.165, y, f"{r:.4f}", va="center", ha="left", fontsize=6.8)
+    if lbl.endswith("全样本"):
+        ax.text(0.165, y, f"{r:.4f}", va="center", ha="left", fontsize=6.6)
 ax.axvline(0, color=INK, lw=0.8)
 ax.axvline(0.1397, color="#555555", lw=0.8, linestyle="--")
 ax.axvline(-0.1397, color="#555555", lw=0.8, linestyle="--")
-ax.text(0.165, len(rows_f) - 0.32, "r", ha="left", va="center", fontsize=7.0, fontweight="bold")
 ax.set_xlim(-0.33, 0.345)
 ax.set_ylim(-0.62, len(rows_f) + 0.05)
 ax.set_yticks(ypos)
-ax.set_yticklabels([x[0] for x in rows_f], fontsize=7.2)
+ax.set_yticklabels([x[0] for x in rows_f], fontsize=7.0)
 ax.set_xticks([-0.2, 0, 0.2])
-ax.set_xlabel("与 EM 的相关（95% Fisher CI）", fontsize=7.2, labelpad=2)
-ax.set_title("(b) 熵降对 EM 的预测力（虚线为 ±0.14）", fontweight="bold", fontsize=8.0, pad=4)
+ax.set_title("(b) 熵降与 EM 的相关（95% CI；虚线 ±0.14）", fontweight="bold", fontsize=8.0, pad=4)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-# (c) 熵降 vs SF-F1
-ax = fig.add_axes([0.098, bot_bot, 0.355, bot_h])
-dr, s1 = D_BM["drop"], D_BM["sf"]
-ax.scatter(dr, s1, s=6, c="#666666", alpha=0.40, edgecolors="none")
-k, b = np.polyfit(dr, s1, 1)
-x_lo, x_hi = float(dr.min()) - 0.04, float(dr.max()) + 0.04
-xs = np.linspace(x_lo, x_hi, 100)
-ax.plot(xs, k * xs + b, color=INK, lw=1.25, linestyle="-")
-ax.set_xlim(x_lo, x_hi)
-ax.set_ylim(-0.03, 1.04)
-ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
-ax.set_xlabel("路径总熵降 $\\Delta H$ (bits)", fontsize=7.5)
-ax.set_ylabel("支撑事实 SF-F1", fontsize=7.5)
-ax.set_title("(c) 熵降与证据覆盖（BM25，400 题）", fontweight="bold", fontsize=8.3, pad=4)
-ax.spines["top"].set_visible(False)
-ax.spines["right"].set_visible(False)
-
-# (d) 功效曲线
-ax = fig.add_axes([0.635, bot_bot, 0.345, bot_h])
+# (c) 功效曲线
+ax = fig.add_axes([0.635, 0.115, 0.345, 0.335])
 zcrit = stats.norm.ppf(0.975)
 r_grid = np.linspace(0, 0.40, 200)
 for n, ls, mk, lbl, mde in [(400, "-", "o", "n=400（全样本）", mde400),
@@ -439,19 +392,16 @@ for n, ls, mk, lbl, mde in [(400, "-", "o", "n=400（全样本）", mde400),
     mcp = [audit["mc_power"][key]["by_target"][str(t)]["mc_power"] for t in targets]
     ax.scatter(targets, mcp, marker=mk, s=18, facecolors=INK if n == 400 else "white",
                edgecolors=INK, linewidths=0.8, zorder=4)
-    ax.plot([mde], [0.8], marker="D", color=INK, markersize=3.5, zorder=5)
-    ax.plot([mde, mde], [0, 0.8], color="#777777", lw=0.7, linestyle=":", zorder=1)
 ax.axhline(0.8, color="#666666", lw=0.8, linestyle=":")
 ax.set_xlim(0, 0.41)
 ax.set_ylim(0, 1.06)
-ax.set_xticks([0, round(mde400, 3), 0.2, round(mde127, 3), 0.4])
-ax.set_xticklabels(["0", "0.14", "0.2", "0.246", "0.4"], fontsize=6.9)
+ax.set_xticks([0, 0.2, 0.4])
 ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
-ax.set_xlabel("真实点二列相关 r", fontsize=7.3, labelpad=2)
-ax.set_ylabel("检验功效（双尾 α=0.05）", fontsize=7.3)
-ax.set_title("(d) 正类仅 19 例时的检验功效", fontweight="bold", fontsize=8.3, pad=4)
+ax.set_xlabel("真实点二列相关 r", fontsize=7.1, labelpad=2)
+ax.set_ylabel("检验功效（双尾 α=0.05）", fontsize=7.1)
+ax.set_title("(c) 正类仅 19 例时的检验功效", fontweight="bold", fontsize=8.0, pad=4)
 ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#777777",
-          fontsize=6.7, handlelength=1.7, borderpad=0.3, labelspacing=0.25)
+          fontsize=6.5, handlelength=1.5, borderpad=0.25, labelspacing=0.2)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
